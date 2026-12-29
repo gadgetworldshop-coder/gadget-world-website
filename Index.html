@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gadget World</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#f4f6f8;color:#222;text-align:center}
+header{background:#111827;color:#fff;padding:18px}
+h1{margin:0}
+input{box-sizing:border-box;width:calc(100% - 20px);padding:12px;margin-top:10px;font-size:16px;border:1px solid #ccc;border-radius:8px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:10px}
+.item{background:#fff;padding:10px;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;overflow-wrap:anywhere}
+img{width:100%;aspect-ratio:1;object-fit:contain}
+h2{font-size:14px;margin:0}
+a{background:#15803d;color:#fff;padding:10px;border-radius:8px;text-decoration:none}
+</style>
+</head>
+<body>
+<header><h1>Gadget World</h1><p>আপনার পছন্দের গ্যাজেট শপ<br>ফোন: 01832200762</p></header>
+<input id="search" placeholder="পণ্য খুঁজুন...">
+<main></main>
+<script>
+const list=`
+A9 Pro ANC/ENC Wireless Earbuds|1280|a9pro
+Hoco EQ22 ANC + ENC Earbuds|1880|eq22
+Hoco EQ34 Plus ANC+ENC Earbuds|1280|eq34
+ONIKUMA B90 Cat Ear Wireless Headset|4550|b90
+Mobile Phone Cooler K21|1250|k21
+Ring Light 30CM DX-300|999|ring
+AirPods Pro Cover|350|cover
+Wish & Love Pearl Necklace Pendant|890|pearl
+Sleeping Cat Plush Small Size|690|cat
+AWEI T29 Pro Earbuds Premium|1460
+Hoco EQ33 Gem Wireless Earbuds|1050
+Hoco W35 MAX Headset|1550
+P9 Pro Max Headset|899
+P47 Wireless Bluetooth Headset|399
+Hoco ES70 Neckband Earphones|990
+AWEI Y525 Bluetooth Speaker|2420
+Mini Bluetooth Speaker 5W|470
+Wireless Microphone|1880
+Vlogging Kit|799
+Q07 Bluetooth Light Selfie Stick|480
+Mobile Stand|220
+Joyroom 10000mAh 22.5W Power Bank|1480
+Joyroom 20000mAh Power Bank|2480
+Baseus 15W 10000mAh Power Bank|1550
+Watch 4 Pro Smart Watch|2280
+A59 Plus Smart Watch|2380
+S9 Ultra Smartwatch|3890
+POEDAGAR 615 Men's Watch|1250
+Olevs 2858 Men's Quartz Watch|1050
+3D Calendar Lamp|630
+USB Sunset Lamp|380
+Astronaut Projector Night Light|1850
+Galaxy Light|1350
+LED Mushroom Lamp|199
+16ft Strip Light|720
+RGB Moon Light|799
+3D Moon Crystal Night Light|1250
+Flame Aroma Humidifier|1420
+H20 Air Humidifier|530
+Mini Panda Humidifier|550
+Desktop Foldable Fan|1160
+Rechargeable Folding Fan|1280
+Folding Mini Neck Fan|780
+Mini Keyboard|660
+Havit MS1027 Gaming Mouse|750
+Mini Electric Blender|1220
+CC Camera Light Bulb|1590
+Smart Scalp Massager (A grade)|1450
+Spider-Man Money Bank|1220
+E88 Pro Mini Drone|4550
+`.trim().split('\n');
+const main=document.querySelector('main');
+list.forEach(line=>{
+const [name,price,pic]=line.split('|');
+const taka='৳'+Number(price).toLocaleString('en-US');
+const c=document.createElement('div');
+c.className='item';
+c.innerHTML=(pic?`<img src="${pic}.jpg" alt="" onerror="this.remove()">`:'')+`<h2></h2><b>${taka}</b><a href="https://wa.me/8801832200762?text=${encodeURIComponent(name+' - '+taka)}">অর্ডার করুন</a>`;
+c.querySelector('h2').textContent=name;
+main.append(c);
+});
+document.getElementById('search').oninput=e=>{
+const q=e.target.value.toLowerCase();
+for(const c of main.children)c.style.display=c.querySelector('h2').textContent.toLowerCase().includes(q)?'':'none';
+};
+</script>
+</body>
+</html>
