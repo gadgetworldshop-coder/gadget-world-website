@@ -834,8 +834,15 @@ a{background:#16a34a;color:#fff;padding:10px;border-radius:8px;text-decoration:n
 <script>
 document.getElementById("search").oninput = e => {
   const q = e.target.value.toLowerCase();
-  document.querySelectorAll(".item").forEach(c => c.style.display = c.querySelector("h2").textContent.toLowerCase().includes(q) ? "" : "none");
+  document.querySelectorAll(".item").forEach(c => c.style.display = c.querySelector("h2").textContent.toLowerCase().includes(q) ? "" : "none");থ
 };
 </script>
 </body>
 </html>
+<script>
+document.querySelectorAll('a').forEach(a=>{
+a.href=a.href
+.replace(/(wa\.me\/|phone=)(\+|%2B)?\d+/,'$18801832200762')
+.replace(/(tel:|sms:)\+?\d+/,'$101832200762');
+});
+</script>
